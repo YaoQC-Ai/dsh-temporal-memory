@@ -4,6 +4,35 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.7] - 2026-11-30
+
+### Fixed
+
+- `memory_search` with `scope='l0'` (or `exact=true`) could only reach the **oldest** 50 sessions.
+  Both session sources (L1 records and the session catalog) are built by appending, so slicing the
+  head of the list kept the oldest entries and returned `no_match` for every newer session once the
+  history passed the cap — reporting "not found" for text that was never read. Sessions are now
+  taken from the tail, and results carry `sessions: {scanned, available, truncated}` plus a note in
+  `coverage`/`message` whenever the cap is hit, so a truncated miss can no longer be mistaken for
+  an absent one.
+
+## [1.4.6] - 2026-11-30
+
+### Changed
+
+- Verified against DSH `0.2.2-rc.5`. All twelve host touchpoints are unchanged or additive only:
+  `PreStepDecision` keeps `reject | enter`, the `agent/request-error` and `agent/created` signatures
+  are unchanged, `session/event` gains only `team/mode`, `Session.append` keeps its single-event
+  overload alongside the new batch form, `readSession` is untouched (only `inspectSession` was
+  added), and the plugin's other touchpoints are byte-identical where it matters. No runtime change
+  was required.
+
+### Fixed
+
+- Recall and profile messages escape a literal `</system-reminder>` inside the memory body the same
+  way DSH `0.2.2-rc.5` escapes its own runtime-context wrapper, so lifted conversation text cannot
+  close the host's tag.
+
 ## [1.4.5] - 2026-11-05
 
 ### Changed
