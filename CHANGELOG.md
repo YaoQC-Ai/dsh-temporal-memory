@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.8] - 2026-12-11
+
+### Fixed
+
+- The peer range `^0.2.1-rc.3` silently excluded later prerelease builds of the host. node-semver
+  only admits a prerelease version when some comparator shares its exact `major.minor.patch` tuple
+  and itself carries a prerelease tag, so `0.2.2-rc.5` matched nothing and installing it could fail
+  with `ERESOLVE`. `engines.dsh` and `peerDependencies` now both declare an explicit second branch:
+  `>=0.2.1-rc.3 <0.3.0-0 || >=0.2.2-rc.0 <0.3.0-0`.
+
+### Added
+
+- `assets/icon-180.png`: a raster storefront icon rendered from `icon.svg`, for plugin-market
+  listings that refuse vector images.
+
 ## [1.4.7] - 2026-11-30
 
 ### Fixed

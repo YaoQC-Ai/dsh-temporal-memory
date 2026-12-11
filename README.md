@@ -82,7 +82,7 @@ memory would file it under the 9th and lose the day it actually happened.
 
 ## Quick start
 
-**Requirements:** DSH `>=0.2.1-rc.3 <0.3.0-0` (declared in `engines.dsh`), Node.js ≥ 20. The plugin is
+**Requirements:** DSH `>=0.2.1-rc.3 <0.3.0-0 || >=0.2.2-rc.0 <0.3.0-0` (declared in both `engines.dsh` and `peerDependencies`), Node.js ≥ 20. The plugin is
 runtime-verified on DSH `0.2.1-rc.3` and `0.2.2-rc.5`; the `0.2.2-rc.1` → `rc.5` host deltas were
 checked touchpoint by touchpoint and none of them land on this plugin. DSH `0.3.x` is blocked by the
 declared range by design.
@@ -287,8 +287,11 @@ answers.
 
 - Verified at runtime on DSH `0.2.1-rc.3` and `0.2.2-rc.5`; every host delta between `0.2.2-rc.1`
   and `rc.5` was checked touchpoint by touchpoint and none of them land on this plugin. The declared
-  range `>=0.2.1-rc.3 <0.3.0-0` admits `0.2.2-rc.5` and blocks `0.3.x`, so an incompatible host
-  refuses to load the plugin instead of failing mid-session. Node ≥ 20 (developed and tested on 24.x).
+  range `>=0.2.1-rc.3 <0.3.0-0 || >=0.2.2-rc.0 <0.3.0-0` admits `0.2.2-rc.5` and blocks `0.3.x`; the
+  second branch is explicit because node-semver only lets a prerelease satisfy a range when a
+  comparator on the same `major.minor.patch` tuple itself carries a prerelease tag, so `^0.2.1-rc.3`
+  alone would silently exclude `0.2.2-rc.*` and surface an `ERESOLVE` at install time. An incompatible
+  host refuses to load the plugin instead of failing mid-session. Node ≥ 20 (developed and tested on 24.x).
 - **Chinese-first capture.** Time phrases and decision/preference/correction patterns are Chinese
   regexes. Explicit dates like `2026-10-12` work in any language, but English relative phrases are
   not parsed; an English sentence without an explicit date falls back to record time. Interface
@@ -416,7 +419,7 @@ DSH：10 月 7 日你们从 A 改成 B，理由是成本低约三成；8 日完�
 
 ## 快速开始
 
-**要求：** DSH `>=0.2.1-rc.3 <0.3.0-0`（由 `engines.dsh` 声明），Node.js ≥ 20。插件已在 DSH `0.2.1-rc.3`
+**要求：** DSH `>=0.2.1-rc.3 <0.3.0-0 || >=0.2.2-rc.0 <0.3.0-0`（在 `engines.dsh` 与 `peerDependencies` 中同时声明），Node.js ≥ 20。插件已在 DSH `0.2.1-rc.3`
 与 `0.2.2-rc.5` 上做运行时验证；`0.2.2-rc.1` → `rc.5` 的宿主变更已逐触点核对，均不命中本插件。
 DSH `0.3.x` 被声明的版本区间按设计阻止。
 
@@ -587,7 +590,7 @@ node scripts/config-ui.mjs --root /path/to/DSH_HOME/memory/temporal
 
 ## 兼容性与限制
 
-- 已在 DSH `0.2.1-rc.3` 与 `0.2.2-rc.5` 上做运行时验证；`0.2.2-rc.1` → `rc.5` 的宿主变更逐触点核对过，均不命中本插件。声明的版本区间 `>=0.2.1-rc.3 <0.3.0-0` 允许 `0.2.2-rc.5`、阻止 `0.3.x`：不兼容的宿主会拒绝加载插件，而不是在对话中途出错。Node ≥ 20（开发与测试在 24.x）。
+- 已在 DSH `0.2.1-rc.3` 与 `0.2.2-rc.5` 上做运行时验证；`0.2.2-rc.1` → `rc.5` 的宿主变更逐触点核对过，均不命中本插件。声明的版本区间 `>=0.2.1-rc.3 <0.3.0-0 || >=0.2.2-rc.0 <0.3.0-0` 允许 `0.2.2-rc.5`、阻止 `0.3.x`；第二个分支必须显式写出——node-semver 只有当某个比较符与本版本同 `major.minor.patch` 元组且自身带预发布标签时才放行预发布版，单写 `^0.2.1-rc.3` 会静默排除 `0.2.2-rc.*`、安装时报 `ERESOLVE`：不兼容的宿主会拒绝加载插件，而不是在对话中途出错。Node ≥ 20（开发与测试在 24.x）。
 - **捕获面向中文。** 时间短语和「决定 / 偏好 / 更正」句式是中文正则；`2026-10-12` 这类显式日期任何语言都可用，但英文相对时间不会被解析，句内没有显式日期时按写入时刻落。界面文案（设置页、注入标签、工具摘要）为中文。
 - **规则捕获，不是语义理解。** 隐含决定、长段落里的多处时间可能漏抽或归到同一天。
 - **字面检索。** 无向量；同义词、错别字、纯语义近似不召回。

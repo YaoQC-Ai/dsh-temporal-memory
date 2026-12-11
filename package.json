@@ -1,6 +1,6 @@
 {
   "name": "dsh-temporal-memory",
-  "version": "1.4.7",
+  "version": "1.4.8",
   "description": "Temporal layered memory for DeepSeek-Harness (dsh): dual timestamps, day recall, corrections, and selective recall injection. / 为 DSH 提供带事件时间与有效期的分层记忆。",
   "author": "yaoqc-ai",
   "license": "MIT",
@@ -44,6 +44,7 @@
     "profile",
     "test",
     "icon.svg",
+    "assets/icon-180.png",
     "cordis.patch.yml",
     "journal-prompt.md",
     "README.md",
@@ -58,11 +59,11 @@
     "test": "node --test"
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.3 <0.3.0-0",
+    "dsh": ">=0.2.1-rc.3 <0.3.0-0 || >=0.2.2-rc.0 <0.3.0-0",
     "node": ">=20"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": "^0.2.1-rc.3"
+    "@deepseek-ai/dsh": ">=0.2.1-rc.3 <0.3.0-0 || >=0.2.2-rc.0 <0.3.0-0"
   },
   "dsh": {
     "bundle": {
