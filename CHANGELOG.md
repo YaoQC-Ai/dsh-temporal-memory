@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.9] - 2026-12-12
+
+### Fixed
+
+- `/memory-ui` — the route registered into the host web server carried no admission check, so a page
+  open in the user's browser could call the memory console directly. The route now asks the host's
+  Connection service (`ctx.connection.requestRejection`) whether the request passes the host's own
+  Host/Origin and browser-credential checks, and answers `403` with the host's status otherwise.
+  Hosts without that service (headless, older builds) fall back to a same-origin check: cross-site
+  `Sec-Fetch-Site`, foreign `Origin`, and requests without `Host` are refused; non-browser clients
+  and LAN clients that address the host directly keep working.
+
 ## [1.4.8] - 2026-12-11
 
 ### Fixed

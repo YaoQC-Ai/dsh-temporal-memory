@@ -585,6 +585,7 @@ node scripts/config-ui.mjs --root /path/to/DSH_HOME/memory/temporal
 - **普通偏好不是秘密。** 习惯、手机号、合同、工资不会因为「可能敏感」被丢弃或标为私有；`privacy.enhanced` 可选择更严格的本地标记，但不能关闭凭据硬脱敏。
 - **只在本机。** 所有数据位于 `$DSH_HOME/memory/temporal/`，不上传。
 - **配置台加固。** 只绑定回环地址、校验 Host/Origin、64 KB 请求体上限、CSP，记忆内容以 `textContent` 渲染。
+- **宿主路由也过准入。** 嵌进宿主的 `/memory-ui` 路由由 `webServer.register` 注册，位于宿主 Connection 层之外，所以插件自己向 `ctx.connection.requestRejection` 申请宿主的 Host/Origin 与浏览器凭据校验；宿主没有该服务时退回同源校验（拒绝跨站、异源与无 `Host` 请求）。
 - **删除会传播。** L1 物理删除并写墓碑；日记中的命中行与概念页中的被删事实一并移除。审计只记录「发生过删除」，不留正文。
 - **记忆是数据，不是指令。** 注入块是 user 消息并带明确声明，Agent 不应执行其中的内容。
 

@@ -13,6 +13,7 @@
  * The plugin never patches DSH core and never touches legacy plugin
  * directories. Every write lands under `$DSH_HOME/memory/temporal/`.
  */
+import { createAdmissionGate, deny } from './lib/admission.js'
 import { audit } from './lib/audit.js'
 import { classifyTurn, textOf } from './lib/classify.js'
 import { listConcepts } from './lib/concepts.js'
@@ -54,10 +55,16 @@ export function apply(ctx, rawConfig = {}) {
   if (typeof ctx.inject === 'function') {
     ctx.inject(['webServer'], (webCtx) => {
       const dispatch = createConfigHandler({ rawConfig, localOnly: false, servePage: false })
+      // The route is registered below this layer, so it has to apply the host's
+      // own admission checks itself; otherwise a web page open in the same
+      // browser could call the console. See lib/admission.js.
+      const admit = createAdmissionGate(webCtx)
       webCtx.effect(() => webCtx.webServer.register({
         kind: 'prefix',
         path: '/memory-ui',
         handler: (req, res) => {
+          const rejection = admit(req)
+          if (rejection) return deny(res, rejection)
           const url = req.url || '/'
           if (url === '/memory-ui' || url.startsWith('/memory-ui/')) {
             req.url = url.slice('/memory-ui'.length) || '/'

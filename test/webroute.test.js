@@ -93,7 +93,8 @@ function mockRes() {
 
 async function request(handler, url, method = 'GET') {
   const res = mockRes()
-  await handler({ url, method, headers: {} }, res)
+  // 真实浏览器请求一定带 Host；准入层在宿主无 connection 服务时走同源兜底。
+  await handler({ url, method, headers: { host: '127.0.0.1:12345' } }, res)
   return res
 }
 
