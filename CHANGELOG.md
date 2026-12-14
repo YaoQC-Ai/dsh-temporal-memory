@@ -4,6 +4,27 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-14
+
+### Changed
+
+- Declared support for DSH `0.3.0-rc.1`: `engines.dsh` and the `@deepseek-ai/dsh` peer range gain an
+  explicit `>=0.3.0-rc.1 <0.4.0-0` clause, so the package now installs on `0.3.0-rc.1` and later `0.3.x`
+  while still refusing `0.4.x`. The `>=0.2.1-rc.3 <0.3.0-0` and `>=0.2.2-rc.0 <0.3.0-0` branches are
+  unchanged, so every host that installed 1.4.9 keeps installing this release.
+- The range is written as explicit clauses on purpose: node-semver only admits a prerelease when a
+  comparator on the same `major.minor.patch` tuple carries a prerelease tag. A single
+  `>=0.2.1-rc.3 <0.4.0-0` would silently reject both `0.2.2-rc.5` and `0.3.0-rc.1` in strict mode.
+- Verified against the `0.3.0-rc.1` source tree rather than at runtime: every host touchpoint is
+  unchanged or additive only. `ctx.tools.register(tool)` keeps its single-argument form (only
+  `register(tool, {when})` was removed), `webServer.register` is unchanged, `sessionQuery` and the
+  `agent/pre-step`, `agent/request-error`, `agent/created`, `session/event` events still exist, and the
+  client half keeps `window.__ModuleLoader__`, `require('react')` with `createElement`, and the
+  `settings.section` slot under React 19. No runtime change was required; runtime verification on
+  `0.3.0-rc.1` is still pending.
+- The 1.4.9 admission gate degrades safely if `connection.requestRejection` is absent on a future host:
+  it falls back to the same-origin check instead of blocking the console.
+
 ## [1.4.9] - 2026-12-12
 
 ### Fixed
