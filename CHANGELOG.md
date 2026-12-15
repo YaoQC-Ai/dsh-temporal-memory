@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1] - 2026-12-15
+
+### Changed
+
+- Recorded runtime verification on DSH `0.3.0-rc.2`: the upgraded host loads the plugin unchanged
+  (`--dump-config` exits 0, `/memory-ui/api/health` answers 200, no plugin fails to activate).
+- The existing `>=0.3.0-rc.1 <0.4.0-0` clause already admits `0.3.0-rc.2` (same `0.3.0` tuple), so
+  `engines.dsh` and the `@deepseek-ai/dsh` peer range are unchanged and no source file changed.
+- The `0.3.0-rc.1` → `0.3.0-rc.2` host delta (6 packages, 9 files: CUA bundle retirement migration,
+  generated slot catalog, comment paths) contains no API break for this plugin.
+
 ## [1.5.0] - 2026-12-14
 
 ### Changed

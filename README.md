@@ -83,11 +83,11 @@ memory would file it under the 9th and lose the day it actually happened.
 ## Quick start
 
 **Requirements:** DSH `>=0.2.1-rc.3 <0.3.0-0 || >=0.2.2-rc.0 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0` (declared in both `engines.dsh` and `peerDependencies`), Node.js ≥ 20.
-The plugin is runtime-verified on DSH `0.2.1-rc.3` and `0.2.2-rc.5`; `0.3.0-rc.1` is declared, and its
-host touchpoints were checked against the `0.3.0-rc.1` source tree (tool registration, `webServer` routes,
-`sessionQuery`, the four agent/session events, and the client module table under React 19) but not yet
-runtime-verified. The `0.3.0-rc.1` clause is explicit because node-semver only admits a prerelease when a
-comparator on the same `major.minor.patch` tuple itself carries a prerelease tag.
+The plugin is runtime-verified on DSH `0.2.1-rc.3`, `0.2.2-rc.5` and `0.3.0-rc.2`. The `0.3.0-rc.1`→`rc.2`
+host delta was checked touchpoint by touchpoint (no breaking API change), and the same
+`>=0.3.0-rc.1 <0.4.0-0` clause admits both prereleases, so `0.3.0-rc.2` needed no code change. The
+`0.3.0-rc.1` clause is explicit because node-semver only admits a prerelease when a comparator on the same
+`major.minor.patch` tuple itself carries a prerelease tag.
 
 **1. Install the package into the DSH profile that loads plugins.**
 
@@ -287,10 +287,12 @@ answers.
 
 ## Compatibility and limitations
 
-- Verified at runtime on DSH `0.2.1-rc.3` and `0.2.2-rc.5`; every host delta between `0.2.2-rc.1`
-  and `rc.5` was checked touchpoint by touchpoint and none of them land on this plugin. `0.3.0-rc.1`
-  touchpoints were checked against its source tree and are unchanged or additive only, so the range now
-  admits `0.3.0-rc.1` and later `0.3.x`; that version is declared but not yet runtime-verified. The
+- Verified at runtime on DSH `0.2.1-rc.3`, `0.2.2-rc.5` and `0.3.0-rc.2`; every host delta between
+  `0.2.2-rc.1` and `rc.5` was checked touchpoint by touchpoint and none of them land on this plugin.
+  `0.3.0-rc.1` touchpoints were checked against its source tree and are unchanged or additive only; the
+  `0.3.0-rc.1`→`rc.2` delta (CUA bundle retirement migration, generated slot catalog, comment paths) is
+  also API-neutral, and `0.3.0-rc.2` loads the plugin unchanged at runtime. The range therefore admits
+  `0.3.0-rc.1` and later `0.3.x`, including `0.3.0-rc.2`. The
   declared range is `>=0.2.1-rc.3 <0.3.0-0 || >=0.2.2-rc.0 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`. Every prerelease
   branch is explicit because node-semver only lets a prerelease satisfy a range when a comparator on
   the same `major.minor.patch` tuple itself carries a prerelease tag: `^0.2.1-rc.3` alone would silently
