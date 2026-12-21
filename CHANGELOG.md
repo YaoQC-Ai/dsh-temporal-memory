@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.2] - 2026-12-21
+
+### Changed
+
+- License switched from MIT to **MITNC-1.0** (MIT + NO CLAUDE, https://github.com/the-shop/mitnc): `LICENSE`
+  replaced with the upstream text (copyright YaoQC-Ai), `package.json` `license` set to
+  `SEE LICENSE IN LICENSE`, and README badges/sections updated. Versions up to 1.5.1 stay MIT.
+- Version 1.5.2; runtime code unchanged.
+
 ## [1.5.1] - 2026-12-15
 
 ### Changed

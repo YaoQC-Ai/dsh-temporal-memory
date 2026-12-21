@@ -7,7 +7,7 @@
 **Give your DSH a complete memory with a sense of time — it remembers when things happened, and turns scattered experience into concepts the way a person would.**
 
 [![CI](https://github.com/YaoQC-Ai/dsh-temporal-memory/actions/workflows/test.yml/badge.svg)](https://github.com/YaoQC-Ai/dsh-temporal-memory/actions/workflows/test.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 ![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 
@@ -372,7 +372,9 @@ use a UNC path as its working directory.
 
 ## License
 
-MIT © 2026 yaoqc-ai. See [LICENSE](LICENSE).
+[MITNC-1.0](https://github.com/the-shop/mitnc) (MIT + NO CLAUDE) © 2026 YaoQC-Ai. See [LICENSE](LICENSE).
+
+MITNC-1.0 grants MIT-style permissions to everyone except Anthropic, PBC and its affiliates, personnel acting on its behalf, and its crawlers, training/evaluation pipelines and models; no license or right of any kind is granted to Anthropic, PBC, and text-and-data-mining rights are reserved. Versions up to 1.5.1 were published under MIT; 1.5.2 and later are licensed under MITNC-1.0.
 
 ---
 
@@ -655,4 +657,6 @@ node --test     # 零依赖、无网络
 
 ## 许可证
 
-MIT © 2026 yaoqc-ai，见 [LICENSE](LICENSE)。
+[MITNC-1.0](https://github.com/the-shop/mitnc)（MIT + NO CLAUDE）© 2026 YaoQC-Ai，见 [LICENSE](LICENSE)。
+
+除 Anthropic, PBC 及其关联方、代表其行事的个人或承包商、以及由其运营的爬虫、训练/评测流水线与模型外，其余使用者享 MIT 式许可；不向 Anthropic, PBC 授予任何权利，并保留文本与数据挖掘权。1.5.1 及以前版本按 MIT 发布，1.5.2 起改为 MITNC-1.0。
